@@ -1,0 +1,402 @@
+/* Garage de Jong — demo | Zevora garage-skelet v1
+   Re-skin: wissel :root tokens + fonts, laat layout staan. */
+
+:root {
+  --bg: #101418;
+  --panel: #171d23;
+  --panel-2: #1c242c;
+  --line: rgba(255, 255, 255, 0.10);
+  --text: #eef1f3;
+  --muted: #9aa6b0;
+  --accent: #e63329;
+  --accent-ink: #ffffff;
+  --radius: 2px;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --max: 1240px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono { font-family: var(--font-mono); font-size: 0.92em; }
+.accent { color: var(--accent); font-style: normal; }
+
+a { color: inherit; }
+img, svg, iframe { max-width: 100%; }
+
+/* ---------- NAV ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: 68px;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+  background: rgba(16, 20, 24, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-brand {
+  font-weight: 900;
+  font-stretch: 115%;
+  letter-spacing: 0.02em;
+  font-size: 1.05rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-brand span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 1.6rem;
+  margin-left: auto;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
+
+.nav-cta {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.9rem;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.nav-cta:hover, .nav-cta:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  border-radius: var(--radius);
+  padding: 0.85rem 1.6rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover, .btn-primary:focus-visible { background: #c9281f; }
+.btn-ghost { border-color: var(--line); color: var(--text); }
+.btn-ghost:hover, .btn-ghost:focus-visible { border-color: var(--text); }
+
+.text-link {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 2px;
+  transition: color 0.2s ease;
+}
+.text-link:hover, .text-link:focus-visible { color: var(--accent); }
+
+/* ---------- HERO ---------- */
+.hero {
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vh, 5.5rem) clamp(1rem, 4vw, 2.5rem) clamp(2rem, 6vh, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.hero-title {
+  font-weight: 900;
+  font-stretch: 118%;
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.hero-title .line { display: block; }
+
+.hero-sub {
+  margin-top: 1.4rem;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.hero-ctas {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.hero-note {
+  margin-top: 1.2rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.hero-art { min-width: 0; }
+.car-svg { width: 100%; height: auto; display: block; }
+.car-svg .draw { stroke: var(--text); stroke-linecap: round; }
+.car-svg .wheel { stroke: var(--muted); }
+.car-svg .baseline { stroke: var(--accent); }
+
+.trust-strip {
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem clamp(1.5rem, 4vw, 3.5rem);
+  padding: 1rem clamp(1rem, 4vw, 2.5rem);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- SECTIONS ---------- */
+.section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(4rem, 10vh, 7rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+.section-title {
+  font-weight: 900;
+  font-stretch: 115%;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin-bottom: 2.2rem;
+}
+
+/* ---------- DIENSTEN ---------- */
+.diensten-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.dienst-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+.dienst-card.wide { grid-column: 1 / -1; background: var(--panel-2); }
+.dienst-card h3 {
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: 1.35rem;
+  text-transform: uppercase;
+}
+.dienst-card p { color: var(--muted); max-width: 55ch; }
+
+.dienst-pills {
+  list-style: none;
+  margin-top: 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.dienst-pills li {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.9rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* ---------- OCCASIONS ---------- */
+.occasions {
+  max-width: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding-left: 0;
+  padding-right: 0;
+}
+.occasions-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+.occasions .section-title { color: var(--accent-ink); }
+.occasions-copy p {
+  max-width: 46ch;
+  margin-bottom: 1.8rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+.occasions .btn-primary {
+  background: #14181c;
+  color: #ffffff;
+}
+.occasions .btn-primary:hover, .occasions .btn-primary:focus-visible { background: #000000e6; }
+
+.occasions-stat { text-align: left; }
+.stat-number {
+  display: block;
+  font-size: clamp(4.5rem, 10vw, 8rem);
+  font-weight: 500;
+  line-height: 1;
+}
+.stat-label { display: block; margin-top: 0.4rem; font-size: 1rem; }
+.stat-label small { color: rgba(255, 255, 255, 0.75); font-size: 0.8rem; }
+
+/* ---------- WAAROM ---------- */
+.waarom-rows { display: flex; flex-direction: column; }
+.waarom-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 1rem 2.5rem;
+  padding: 1.6rem 0;
+}
+.waarom-row + .waarom-row { border-top: 1px solid var(--line); }
+.waarom-kop {
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.waarom-tekst { color: var(--muted); align-self: center; }
+
+/* ---------- CONTACT ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.adres { font-style: normal; font-size: 1.15rem; line-height: 1.7; }
+
+.contact-lines { margin-top: 1.2rem; line-height: 2; }
+.contact-lines a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
+.contact-lines a:hover { border-color: var(--accent); }
+
+.uren {
+  margin-top: 2rem;
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 320px;
+}
+.uren th, .uren td {
+  text-align: left;
+  padding: 0.55rem 0;
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+.uren tr + tr th, .uren tr + tr td { border-top: 1px solid var(--line); }
+.uren td { text-align: right; color: var(--muted); }
+
+.contact-form { display: flex; flex-direction: column; gap: 1.2rem; align-items: flex-start; }
+.form-field { display: flex; flex-direction: column; gap: 0.4rem; width: 100%; }
+.form-field label { font-weight: 600; font-size: 0.95rem; }
+.form-field input, .form-field textarea {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font: inherit;
+  padding: 0.75rem 0.9rem;
+  width: 100%;
+}
+.form-field input:focus-visible, .form-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.form-hint { color: var(--muted); font-size: 0.85rem; }
+
+.maps-wrap { margin-top: clamp(2.5rem, 6vh, 4rem); }
+.maps-wrap iframe {
+  width: 100%;
+  height: 380px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  filter: grayscale(1) contrast(1.05);
+  display: block;
+}
+
+/* ---------- FOOTER ---------- */
+.footer { border-top: 1px solid var(--line); }
+.footer-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2.2rem clamp(1rem, 4vw, 2.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2.5rem;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.footer-brand { font-weight: 900; font-stretch: 115%; color: var(--text); }
+.footer-brand span { color: var(--accent); }
+.footer a { color: var(--muted); text-decoration: none; }
+.footer a:hover { color: var(--text); }
+.footer-kvk { margin-left: auto; }
+
+/* ---------- DEMO PILL ---------- */
+.demo-pill {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 50;
+  background: rgba(16, 20, 24, 0.85);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  padding: 5px 11px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+/* ---------- MOTION (JS voegt .js toe; zonder JS is alles zichtbaar) ---------- */
+/* Initial states worden door GSAP gezet, niet door CSS: geen FOUC-risico,
+   en met ?static=1 of zonder JS blijft de pagina volledig leesbaar. */
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-art { order: -1; max-width: 480px; }
+  .diensten-grid { grid-template-columns: 1fr; }
+  .occasions-inner { grid-template-columns: 1fr; }
+  .waarom-row { grid-template-columns: 1fr; gap: 0.3rem; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-kvk { margin-left: 0; }
+}
